@@ -1,6 +1,7 @@
 import 'package:budget_mates/app/app.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
-  runApp(const BudgetMatesApp());
+  runApp(const ProviderScope(child: BudgetMatesApp()));
 }
