@@ -19,13 +19,19 @@
 
 ## Active phase
 
-**Phase 0 — Product Finalization and Technical Foundation (In progress)**
+**Phase 1 — App Shell, Navigation, Design System, and Base Motion (In progress)**
 
-**Approved through:** none yet (no phase has passed its gate).
+**Approved through:** Phase 0 — approved by the user on 2026-06-29.
 
 ---
 
-## Completed so far (Phase 0)
+## Phase 1 — work log
+
+- _In progress._ Building the token-backed theme layer first (the design/motion
+  token docs become real `ThemeExtension`s), then the app shell + navigation +
+  design-system primitives + base motion (per the phase plan's Phase 1 scope).
+
+## Completed so far (Phase 0) — APPROVED
 - `.skill` system installed — skill router + 23 guard files (24 files total).
 - Phase-by-phase development plan created.
 - Exported HTML design reference captured →
@@ -60,12 +66,11 @@
   --set-exit-if-changed` (clean), `flutter test` (template smoke test passes),
   `dart run custom_lint` (0 issues). This is the Phase 0 baseline harness.
 
-## Remaining before Phase 0 gate
-- Definition of Ready / Definition of Done — drafted in the phase plan; confirm
-  as final at the gate.
-- (Optional, recommended) `git init` — project is not yet a git repository.
-- **Phase 0 reviewed and approved** (gate) — requires explicit user approval
-  before any Phase 1 code.
+## Phase 0 gate — CLOSED
+- Definition of Ready / Definition of Done — confirmed as final (phase plan).
+- `git init` done; Phase 0 baseline committed on `main`
+  (`chore: Phase 0 foundation …`). Phase 1 work on branch `phase-1-app-shell`.
+- **Phase 0 reviewed and approved by the user on 2026-06-29.**
 
 > Toolchain note (not a gate item): `flutter doctor` shows Android SDK + Visual
 > Studio (Windows desktop) missing. Web preview (Chrome) works now. To run on an
@@ -76,30 +81,30 @@
 
 ---
 
-## Active-phase gate checklist (Phase 0)
+## Active-phase gate checklist (Phase 1)
 
-> Mirrors the Phase Completion Checklist in the plan. Items not applicable to a
-> docs/foundation phase are marked `n/a`.
+> Mirrors the Phase Completion Checklist in the plan. Phase 1 = app shell,
+> navigation, design system, base motion (no feature business logic).
 
 ```txt
-[ ] Feature scope completed                         (n/a — no features in Phase 0)
-[ ] Required screens completed                       (n/a)
-[ ] Required widgets/components completed             (n/a)
-[ ] Required validations completed                    (n/a)
-[ ] Required animations implemented where applicable  (n/a)
-[ ] Required reduced-motion behavior where applicable (n/a)
-[ ] Required unit tests passing                       (baseline harness only)
-[ ] Required widget tests passing                     (baseline harness only)
-[ ] Required integration tests passing where applicable (n/a)
-[ ] Manual QA checklist completed                     (build + lint + docs render)
+[ ] App shell + bottom nav + center Add action + SafeArea
+[ ] Global theme provider; light + dark ThemeExtensions applied (no literals)
+[ ] Token-backed utility layer (AppColors/Spacing/Radii/Shadows/Typography/Motion)
+[ ] Base components: AppButton, AppCard, AppInput, AppBadge, StatusBadge
+[ ] States: EmptyState, LoadingState, ErrorState, SyncStatusBanner
+[ ] AppBottomSheet wrapper; base screen scaffolds (Home/Money/Add/Debt/Savings/Settings)
+[ ] Base motion: press scale, sheet transition, status switcher; ReducedMotionWrapper
+[ ] Reduced-motion fallbacks verified
+[ ] Widget tests: shell, nav, each design-system component + states, reduced-motion
+[ ] Manual QA: navigate shells, open Add sheet, toggle reduced motion, small phone + tablet
 [ ] No known P0/P1 defects
-[ ] Documentation updated
+[ ] Documentation updated (component catalog / screen map)
 [ ] Code reviewed
 [ ] No duplicate functionality introduced
-[ ] Reusable component strategy followed
-[ ] Design system consistency confirmed
-[ ] Animation consistency confirmed
-[ ] Product rules confirmed
+[ ] Reusable component strategy followed (rule of three; shared/ promotion)
+[ ] Design system consistency confirmed (tokens only; visual matches HTML direction)
+[ ] Animation consistency confirmed (token durations/curves; no decorative loops)
+[ ] Product rules confirmed (no feature logic; calm copy)
 [ ] No partner-attribution violation
 [ ] Phase marked complete
 ```
@@ -109,8 +114,8 @@
 ## Phase ledger
 | Phase | State | Approved |
 |------|-------|----------|
-| 0 — Product Finalization & Technical Foundation | In progress | — |
-| 1 — App Shell, Navigation, Design System, Base Motion | Not started | — |
+| 0 — Product Finalization & Technical Foundation | Approved | 2026-06-29 |
+| 1 — App Shell, Navigation, Design System, Base Motion | In progress | — |
 | 2 — Household & Onboarding | Not started | — |
 | 3 — Money: Income & Expenses | Not started | — |
 | 4 — Receipt Scanning & Auto Expense | Not started | — |
