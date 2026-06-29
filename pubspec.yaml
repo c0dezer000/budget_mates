@@ -1,0 +1,76 @@
+# pubspec.yaml — Shared Household Finance App ("budget_mates")
+#
+# Phase 0 artifact. Versions are PINNED (exact, no caret) per the phase plan's
+# "Justified, pinned pubspec" requirement and guard 19 (release readiness).
+# Pins were resolved against Flutter stable 3.44.4 / Dart 3.12.2 via the resolver
+# and verified with `flutter pub get`. Each dependency is justified by the
+# approved stack (guard 05); no feature-specific or animation package is added
+# before its phase (guards 05/19/23).
+
+name: budget_mates
+description: A calm, household-first shared finance app (income, expenses, receipts, debt, savings).
+publish_to: "none"
+version: 0.0.1+1
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- State management (guard 05): single approach app-wide ---
+  flutter_riverpod: 3.1.0 # Riverpod — testable, compile-safe derived/async state.
+
+  # --- Navigation (guard 05/06) ---
+  go_router: 17.3.0 # Declarative routes, deep links, typed navigation.
+
+  # --- Local persistence (guard 05/12) ---
+  drift: 2.31.0 # SQLite ORM for relational, transactional financial data.
+  sqlite3_flutter_libs: 0.6.0+eol # Bundled SQLite native libs for Drift. (NOTE: +eol build — revisit if drift moves to a successor libs pkg.)
+  path_provider: 2.1.6 # App-document dir for the local DB file.
+  path: 1.9.1 # Safe path joining for the DB location.
+  flutter_secure_storage: 10.3.1 # Secrets/tokens (guard 14) — never shared_preferences.
+  shared_preferences: 2.5.5 # Light, non-sensitive prefs only.
+
+  # --- Immutability / models (guard 05/11) ---
+  freezed_annotation: 3.1.0 # Immutable models + copyWith + sealed unions.
+  json_annotation: 4.9.0 # (De)serialization annotations for DTOs.
+
+  # --- Money + formatting (guard 07/11): minor units + centralized formatting ---
+  intl: 0.20.3 # Locale-aware currency/number formatting (one formatter owner).
+
+  # --- Typography (guard 04): Figtree from the design reference ---
+  google_fonts: 8.1.0 # Figtree; icons use Material Symbols Rounded (bundled).
+
+  # Deferred to their phases WITH written justification (do not add early):
+  #   Phase 4 receipt OCR        -> on-device ML Kit text recognition (confirm in Phase 4)
+  #   Phase 7 notifications      -> flutter_local_notifications
+  #   Phase 8 offline/sync       -> connectivity_plus
+  #   Phase 9 biometric lock     -> local_auth
+  #   Phase 6/4 success motion   -> lottie (only if native AppSuccessPulse is insufficient; guard 23)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+  # --- Lints (guard 05/21) ---
+  flutter_lints: 6.0.0 # Baseline Flutter lint set; project rules layered in analysis_options.yaml.
+  custom_lint: 0.8.1 # Enables plugin lints (riverpod_lint).
+  riverpod_lint: 3.1.0 # Catches Riverpod misuse at analysis time.
+
+  # --- Codegen (guard 05/11) ---
+  build_runner: 2.15.0 # Drives Freezed/JSON/Drift generators.
+  freezed: 3.2.3 # Generates immutable models.
+  json_serializable: 6.11.2 # Generates JSON (de)serialization.
+  drift_dev: 2.31.0 # Generates Drift DB code.
+
+  # --- Test doubles (guard 16) ---
+  mocktail: 1.0.5 # Mocks/fakes for unit + widget tests.
+
+flutter:
+  uses-material-design: true
+  # Fonts: Figtree is loaded via google_fonts at runtime in Phase 1.

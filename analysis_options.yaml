@@ -1,0 +1,51 @@
+# analysis_options.yaml — Phase 0 lint/format config
+#
+# Enforces guard 05 (clean architecture / no print / quality gates) and guard 21
+# (token-backed styling). Layered on flutter_lints with project-specific rules.
+# Run `dart format .` and `flutter analyze` in CI (see docs/qa/testing-baseline.md).
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  # Enables custom_lint plugins (riverpod_lint); runnable via `dart run custom_lint`.
+  plugins:
+    - custom_lint
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Treat the rules most tied to product correctness as errors, not warnings.
+    avoid_print: error # No print in production code (guard 05) — use a logger abstraction.
+    prefer_const_constructors: warning
+    always_use_package_imports: warning
+  exclude:
+    - "**/*.g.dart" # generated (json_serializable, drift)
+    - "**/*.freezed.dart" # generated (freezed)
+    - "build/**"
+
+linter:
+  rules:
+    # Immutability + const (guard 05/11)
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_final_locals: true
+    prefer_final_fields: true
+
+    # Safety / correctness
+    avoid_print: true
+    avoid_dynamic_calls: true
+    cancel_subscriptions: true
+    close_sinks: true
+    unawaited_futures: true
+
+    # Architecture hygiene (guard 05/18)
+    always_use_package_imports: true
+    directives_ordering: true
+    sort_pub_dependencies: false # pubspec is grouped by purpose with justification comments
+
+    # Readability
+    require_trailing_commas: true
+    use_super_parameters: true
+    prefer_single_quotes: true

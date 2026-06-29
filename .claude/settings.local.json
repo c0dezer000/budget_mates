@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($ErrorActionPreference='SilentlyContinue'; \"PATH flutter: \" + \\(Get-Command flutter\\).Source; \"PATH dart: \" + \\(Get-Command dart\\).Source; \"fvm: \" + \\(Get-Command fvm\\).Source; \"--- common locations ---\"; $paths = @\\(\"C:\\\\flutter\\\\bin\\\\flutter.bat\",\"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\",\"$env:USERPROFILE\\\\flutter\\\\bin\\\\flutter.bat\",\"$env:USERPROFILE\\\\fvm\\\\default\\\\bin\\\\flutter.bat\",\"$env:LOCALAPPDATA\\\\flutter\\\\bin\\\\flutter.bat\",\"C:\\\\tools\\\\flutter\\\\bin\\\\flutter.bat\",\"$env:USERPROFILE\\\\Desktop\\\\flutter\\\\bin\\\\flutter.bat\"\\); foreach\\($p in $paths\\){ if\\(Test-Path $p\\){ \"FOUND: $p\" } }; \"--- scan drives for flutter.bat \\(top hits\\) ---\"; Get-ChildItem -Path C:\\\\ -Filter flutter.bat -Recurse -Depth 4 -ErrorAction SilentlyContinue | Select-Object -First 5 -ExpandProperty FullName)",
+      "PowerShell(& \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\" create --org com.saako --project-name budget_mates --platforms android,ios --overwrite \"c:\\\\Users\\\\jedfernandez\\\\Desktop\\\\Folders\\\\saako\\\\budget_mates\")",
+      "PowerShell(Set-Location \"c:\\\\Users\\\\jedfernandez\\\\Desktop\\\\Folders\\\\saako\\\\budget_mates\"; \"===== FLUTTER ANALYZE =====\"; & \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\" analyze; \"===== EXIT: $LASTEXITCODE =====\")",
+      "PowerShell(Set-Location \"c:\\\\Users\\\\jedfernandez\\\\Desktop\\\\Folders\\\\saako\\\\budget_mates\"; \"===== ANALYZE =====\"; & \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\" analyze; \"===== ANALYZE EXIT: $LASTEXITCODE =====\")",
+      "PowerShell(Set-Location \"c:\\\\Users\\\\jedfernandez\\\\Desktop\\\\Folders\\\\saako\\\\budget_mates\"; \"===== TEST =====\"; & \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\" test; \"===== TEST EXIT: $LASTEXITCODE =====\")",
+      "PowerShell(Set-Location \"c:\\\\Users\\\\jedfernandez\\\\Desktop\\\\Folders\\\\saako\\\\budget_mates\"; \"===== DART FORMAT CHECK =====\"; & \"C:\\\\src\\\\flutter\\\\bin\\\\dart.bat\" format --set-exit-if-changed --output=none .; \"format exit: $LASTEXITCODE\"; \"===== CUSTOM_LINT \\(riverpod_lint\\) =====\"; & \"C:\\\\src\\\\flutter\\\\bin\\\\dart.bat\" run custom_lint; \"custom_lint exit: $LASTEXITCODE\")"
+    ]
+  }
+}
