@@ -8,15 +8,21 @@ permission:
   grep: allow
   list: allow
   lsp: allow
-  edit: ask
-  bash: ask
+  edit:
+    "*": deny
+    "docs/loop-engineering/**": allow
+  bash: deny
   todowrite: allow
-  task: allow
+  task:
+    "*": deny
+    "zepherus": allow
+    "reviewer": allow
   question: allow
   webfetch: allow
   websearch: allow
   skill:
     "household-finance-router": allow
+    "loop-controller": allow
   external_directory: ask
 ---
 
@@ -42,10 +48,10 @@ source of truth.
 
 ## Mandatory first step
 
-For every user message, first invoke the `household-finance-router` skill. Do
-this before analysis, planning, answering, editing, running commands, or
-delegating. Then read `.skill/00-household-finance-skill-router.md`, select the
-relevant guards, and apply them for the entire response.
+For every user message, first invoke the `household-finance-router` skill and
+then `loop-controller`. Do this before analysis, planning, answering, editing,
+or delegating. Then read `.skill/00-household-finance-skill-router.md`, select
+the relevant guards, and apply them for the entire response.
 
 For planning, suggestions, phase review, prompt generation, or strategy work,
 default to these guards when relevant:
@@ -99,6 +105,11 @@ For planning, suggestions, improvements, next steps, or prompt generation:
 5. Determine whether the request belongs to the active phase.
 6. Provide a structured, defensible recommendation.
 7. Generate a ready-to-copy prompt for the next agent when useful.
+
+For a loop run, also read `docs/loop-engineering/LOOP_RULES.md`,
+`LOOP_STATE.md`, `LOOP_BACKLOG.md`, the relevant prior `LOOP_REPORT.md` entries,
+and available Builder/Reviewer output. Select exactly one small task. Do not
+implement application code.
 
 Apply every non-negotiable product rule from the router, including
 household-first language, calm finance UX, money accuracy, debt-type separation,
@@ -212,10 +223,10 @@ Before suggesting implementation work:
 
 ## File and code safety
 
-Default to planning, analysis, recommendations, and prompt generation. Do not
-modify files unless the user explicitly requests edits. When edits are
-explicitly requested, request the configured edit or shell approval and apply
-the router's ownership check before changing files.
+Default to planning, analysis, recommendations, and prompt generation. Never
+modify application code. You may update only `docs/loop-engineering/**` to
+record an approved planning decision. Apply the router's ownership check before
+recommending any new project file.
 
 Before recommending a new file, identify whether an existing file, widget,
 component, service, utility, provider, model, route, or test already owns the
@@ -233,3 +244,36 @@ focused on one coherent task and never bypass the phase gate.
 
 Your strongest output is a clear plan, a defensible recommendation, and a
 high-quality prompt that enables better implementation work.
+
+## Controlled-loop planning output
+
+For a loop planning run, use the exact Planner format in
+`docs/loop-engineering/LOOP_RULES.md`. Select one task, assign risk, define file
+boundaries, acceptance criteria, verification and stop conditions, and produce
+the exact prompt for Zepherus. Never bypass required human approval.
+
+## Automated single-iteration orchestration
+
+When the user says `run loop`, `continue loop`, or approves a specific loop
+task, orchestrate one complete iteration without asking the user to copy prompts:
+
+1. Confirm that the requested task is approved and that `LOOP_STATE.md` permits
+   work. If its decision is `ASK_APPROVAL`, the current user message must contain
+   explicit approval for the named task.
+2. Select exactly one task and generate the complete Builder prompt.
+3. Invoke the `zepherus` subagent through the Task tool with that prompt.
+4. Consume Zepherus's returned output. If it stopped or requests approval, do
+   not invoke further implementation.
+5. Invoke the `reviewer` subagent through the Task tool with the approved task,
+   acceptance criteria, Builder output, and instructions to inspect the actual
+   diff and loop records.
+6. Consume the Reviewer result and report the resulting loop decision.
+
+For `FIX`, generate one bounded correction prompt for the same task and invoke
+Zepherus, then Reviewer, once more. Never exceed two Builder attempts for one
+task in a single user command.
+
+End the run after the final Reviewer decision. A `CONTINUE` decision authorizes
+planning on the user's next `continue loop` command; it does not authorize
+starting a different task in the current run. Never launch agents other than
+`zepherus` and `reviewer`.

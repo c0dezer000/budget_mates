@@ -1,5 +1,5 @@
 ---
-name: zypherus
+name: household-finance-router
 description: Load and enforce the canonical Shared Household Finance Mobile App skill router before every project task, including planning, implementation, review, testing, documentation, architecture, and phase tracking.
 ---
 
