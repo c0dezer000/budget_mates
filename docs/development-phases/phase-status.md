@@ -127,3 +127,4 @@
 | 10 — Reports, Dashboard, Analytics | Not started | — |
 | 11 — QA, SQA & UAT | Not started | — |
 | 12 — Production Readiness & Release | Not started | — |
+| 13 — Theme Selection & Personalization (post-1.0) | Not started | — |

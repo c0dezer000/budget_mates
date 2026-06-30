@@ -35,7 +35,9 @@ If you are unsure which guards apply, default to loading:
 
 ## Mandatory response header
 
-**Every** agent response for this project must start with this header:
+**Every** agent response for this project must start with this header. Populate
+it from the repository and current task; never emit the field names with guessed
+or placeholder values.
 
 ```txt
 Skill used:
@@ -45,16 +47,27 @@ Goal to achieve:
 Scenario:
 Current phase:
 Phase status & completed work:
+
+Implementation Phase Progress:
+- [Exact phase name from project documentation]: [Completed / In Progress / Planned / Blocked]
+- [Exact phase name from project documentation]: [Completed / In Progress / Planned / Blocked]
+- [Continue dynamically for the documented phases relevant to an accurate status summary]
+
+Current task status:
+Next required action:
+Risks / blockers:
 ```
 
 This mandatory header precedes **every** response and every format block below —
 including the Implementation, Review, and Capability Documentation formats.
 
-### Header rules
+### Header usage rules
 
 - **Skill used:** List all guard files selected by the router for this task.
-- **Relevant documentation sections:** List the docs, design references, source
-  files, folders, routes, models, services, or test files reviewed.
+- **Relevant documentation sections:** List the exact docs, planning/phase
+  documents, implementation notes, UI/UX references, source files, routes,
+  models, services, or tests actually reviewed. Review the repository before
+  filling this field.
 - **Reason for selection:** Explain why each selected skill applies.
 - **Goal to achieve:** State the product/business goal, not only the technical
   task.
@@ -68,6 +81,54 @@ including the Implementation, Review, and Capability Documentation formats.
   remains before the gate. Must stay consistent with the tracker and the phase
   gate in `20-phase-by-phase-development-guard.md`. If the request is out of the
   current phase, flag it here (and per guard 01).
+- **Implementation Phase Progress:** Generate this dynamically from
+  `docs/development-phases/household-finance-phase-by-phase-development-plan.md`
+  and `docs/development-phases/phase-status.md`. Use exact documented phase
+  names. Map `Approved` to `Completed`, `In progress` or `In review` to `In
+  Progress`, and `Not started` to `Planned`. Use `Blocked` only when a documented
+  blocker prevents progress. Include enough of the ledger to represent the
+  actual plan accurately; do not substitute generic lifecycle phases.
+- **Current task status:** Use exactly one of `Not Started`, `In Progress`,
+  `Completed`, `Needs Review`, or `Blocked`.
+- **Next required action:** State the next concrete action needed to move the
+  task or active phase forward.
+- **Risks / blockers:** State documentation conflicts, missing files, unclear
+  requirements, incomplete tracking, implementation risks, or `None` when no
+  material risk or blocker was found.
+
+### Header enforcement rules
+
+1. Do not hardcode or invent phase names.
+2. Do not infer the current phase without reading the phase tracker and checking
+   the implementation context.
+3. Do not mark a phase completed unless the tracker says it is approved or the
+   documented gate evidence supports completion.
+4. Do not mix phases from another project or a generic software lifecycle.
+5. Report documentation/implementation conflicts under **Risks / blockers**.
+6. If phase documentation cannot be located, output
+   `- Phase documentation not yet located: Blocked`, then search the repository
+   for the actual plan before continuing.
+7. The mandatory header is first. Any file-ownership check or task-specific
+   response format follows it.
+
+---
+
+## OpenCode custom-agent integration
+
+- The canonical policy remains this router and its `.skill/` guard files.
+- The project OpenCode agent is `.opencode/agents/household-finance.md`.
+- Its discoverable loader skill is
+  `.opencode/skills/household-finance-router/SKILL.md`.
+- At the start of every task, the OpenCode agent must invoke
+  `household-finance-router` through the skill tool before planning, answering,
+  or editing. It must then read this router in full, select and read the relevant
+  guards, read `docs/development-phases/phase-status.md`, and inspect the
+  task-relevant documentation and code before populating the mandatory header.
+- The OpenCode agent and loader skill must reference this router rather than copy
+  its rules. This keeps one source of truth and prevents prompt drift.
+- If the skill tool is unavailable, the agent must read this router directly,
+  disclose the fallback under **Risks / blockers**, and continue only after the
+  same guard-selection and phase checks are complete.
 
 ---
 
@@ -324,17 +385,9 @@ must **never** be surfaced as blame-based UI. See
 
 ## Required implementation response format
 
-For implementation tasks:
+For implementation tasks, emit the mandatory response header first, then:
 
 ```txt
-Skill used:
-Relevant documentation sections:
-Reason for selection:
-Goal to achieve:
-Scenario:
-Current phase:
-Phase status & completed work:
-
 Summary:
 What the changes do:
 Files/Areas:
@@ -346,17 +399,9 @@ Suggested next step:
 
 ## Required review response format
 
-For review/analysis tasks:
+For review/analysis tasks, emit the mandatory response header first, then:
 
 ```txt
-Skill used:
-Relevant documentation sections:
-Reason for selection:
-Goal to achieve:
-Scenario:
-Current phase:
-Phase status & completed work:
-
 Summary:
 Current behavior found:
 Expected behavior:

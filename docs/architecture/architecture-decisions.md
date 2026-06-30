@@ -99,6 +99,28 @@ Phase 0 — In progress. These decisions are proposed-and-recorded; they become
   an analyzer **error** (see `analysis_options.yaml`).
 - **Why:** guard 05; avoids leaking PII to stdout (guard 14, Risk R10).
 
+## ADR-012 — Local database: Drift (SQLite), schema documented separately
+
+- **Decision:** the on-device store is **Drift (SQLite)** (confirms ADR-003). The
+  **planned database structure** — conventions, entity catalog, ER relationships,
+  shared sync/audit columns, and migration strategy — lives in
+  `docs/architecture/data-model-overview.md` and is realized **per feature phase**
+  (first tables in Phase 2). No tables are implemented in Phase 0/1.
+- **Why:** financial data is relational/transactional with explicit FKs and
+  migrations; Drift gives type-safe, reactive, testable SQLite (vs Isar/Hive/
+  ObjectBox/sqflite — see the data-model doc for the comparison). Backend DB stays
+  contract-first/deferred (ADR-009).
+
+## ADR-013 — Theme selection persisted in `shared_preferences` (Phase 13)
+
+- **Decision:** user-selectable themes are a personalization preference stored in
+  `shared_preferences` as `ThemePreference { themeId, mode }` — **not** in Drift.
+  Implemented in **Phase 13 — Theme Selection & Personalization** (post-1.0).
+- **Why:** it is light, non-sensitive UI state (ADR-003 prefs tier). The
+  `ThemeExtension` token architecture (ADR-007) already makes adding themes
+  additive; today's light/dark is the first theme. See the phase plan (Phase 13)
+  and `data-model-overview.md` §9.
+
 ---
 
 ## Deferred decisions (recorded, decided in their phase)

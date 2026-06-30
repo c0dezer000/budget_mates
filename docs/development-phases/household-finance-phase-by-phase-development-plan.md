@@ -175,6 +175,7 @@ A phase advances only when ALL are true (see `.skill/20`):
 | 10 | Reports, Dashboard, Analytics | Household summaries | Accurate KPIs from calc layer; household-only |
 | 11 | QA, SQA & UAT | Validate whole app | No P0/P1; a11y + motion verified; UAT signoff |
 | 12 | Production Readiness & Release | Ship | Checklist complete; signed build on device |
+| 13 | Theme Selection & Personalization | User-selectable themes (post-1.0) | Themes persist; contrast-safe; reduced-motion switch; no feature regressions |
 
 ---
 
@@ -588,6 +589,49 @@ Exit criteria · Risks · Developer notes.
 - **Risks:** Store rejections; signing/config errors; missing privacy labels.
 - **Developer notes:** No animation package ships without prior justification.
 
+### Phase 13 — Theme Selection and Personalization
+- **Goal:** Let the household choose a preferred **theme** (named palette) and
+  light/dark/system mode, persisted across launches. Post-1.0 enhancement built
+  **after** Phase 12 ships; assumes the full app is complete, tested, and
+  released.
+- **Included:** Theme picker UI (Settings → Appearance); a small catalog of
+  designed themes (each a light + dark palette); light/dark/system mode per theme;
+  persistence via `shared_preferences` (`ThemePreference { themeId, mode }`);
+  startup load + apply; live preview; generalize `themeModeProvider` into a
+  theme+mode provider; per-theme contrast/accessibility validation; calm
+  theme-switch transition.
+- **Excluded:** Arbitrary user-defined custom colors / full theme editor (could be
+  a later phase); any change to financial data, calculations, or product copy.
+- **Required screens:** Appearance / Theme picker (within Settings); optional
+  full-screen theme gallery.
+- **Components (evaluate):** ThemeOptionCard (swatch preview), ThemeModeSelector
+  (reuse existing), AppliedThemeBadge. Reuse existing design-system primitives;
+  **no new token literals** (each theme is `ThemeExtension`s only).
+- **Data models:** `ThemePreference` in `shared_preferences` (not Drift —
+  see `docs/architecture/data-model-overview.md` §9). No new financial tables.
+- **Services/Providers:** `themeProvider` (theme + mode; supersedes
+  `themeModeProvider`), preference repository (light prefs), startup loader.
+- **Validations:** Unknown/removed `themeId` falls back to the default theme;
+  mode always one of light/dark/system; every theme passes contrast checks.
+- **Tests:** Unit (persistence round-trip; fallback on unknown theme); widget
+  (picker selects + applies; reduced-motion switch); golden (recommended) per
+  theme for key components.
+- **Animation/Motion:** Theme switch = calm cross-fade (standard token);
+  reduced-motion = instant swap. No flashing.
+- **Manual QA:** Switch each theme in light/dark/system; relaunch and confirm
+  persistence; verify contrast + semantics per theme; reduced motion.
+- **SQA:** No partner attribution; calm copy; tokens only (no literals); a11y
+  contrast per theme.
+- **Acceptance criteria / Exit criteria:** User selects a theme and mode; choice
+  persists across restarts; all themes are contrast-safe and reduced-motion safe;
+  no regression to any earlier phase; tokens-only (no hardcoded styling); tests
+  cover persistence, fallback, and switching.
+- **Risks:** Contrast failures in a new palette; literals sneaking in; theme state
+  not persisted; switch animation too flashy.
+- **Developer notes:** The Phase 0/1 token architecture (`ThemeExtension`-based
+  `AppColors`/`AppShadows` + const token classes) was built to make this additive
+  — a new theme is a new palette, not new widgets. Light/dark is the first theme.
+
 ---
 
 ## Cross-Phase Testing Strategy
@@ -681,6 +725,7 @@ A task/phase is Done when:
 | R8 | Scope creep across phases | All | Schedule + quality | Guard 20 phase gate |
 | R9 | Unjustified heavy/animation packages | All | Perf + risk | Guards 05/19/23; written justification required |
 | R10 | Secrets/PII in logs or storage | 9,12 | Security | Guard 14; secure storage; log scrubbing |
+| R11 | New theme palette fails contrast / a11y | 13 | A11y breach | Per-theme contrast checks; tokens-only; golden tests; reduced-motion switch |
 
 ---
 

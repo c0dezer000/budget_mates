@@ -13,7 +13,8 @@ animation helper, service, repository, provider, route, utility, model, or test.
 
 ## Rules to enforce
 
-1. Always output the **file ownership check** before creating/refactoring:
+1. Always output the router's mandatory response header first, then the **file
+   ownership check** before creating/refactoring:
 
 ```txt
 Existing files searched:
@@ -65,8 +66,8 @@ Testing needed:
 
 ## Required output format
 
-The file ownership check block (above) **first**, then the router
-implementation format.
+The router's mandatory response header **first**, then the file ownership check
+block (above), then the remaining implementation format.
 
 ## Testing expectations
 
